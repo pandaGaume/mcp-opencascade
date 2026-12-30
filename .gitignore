@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+c/build*/
+CMakeUserPresets.json
+.env
+.env.*
+!.env.example
+
+# Intermediate files of the inventory
+generator/.work/

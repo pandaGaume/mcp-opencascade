@@ -1,0 +1,12 @@
+{"occt":"8.0.2","package":"IntImp","toolkit":null,"module":null,
+"headers":["IntImp_ComputeTangence.hxx","IntImp_ConstIsoparametric.hxx"],
+"classes":[],
+"functions":[
+{"operationId":"ChoixRef(int)","kind":"function","name":"ChoixRef","returns":{"type":"IntImp_ConstIsoparametric","canonical":"IntImp_ConstIsoparametric"},"parameters":[{"name":"theIndex","type":"int","canonical":"int","category":"number","direction":"in"}],"linkage":"exported","line":21,"doc":"","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"enumeration"},"status":"inventoried","header":"IntImp_ComputeTangence.hxx"},
+{"operationId":"IntImp_ComputeTangence(const gp_Vec *, const double *, double *, IntImp_ConstIsoparametric *)","kind":"function","name":"IntImp_ComputeTangence","returns":{"type":"bool","canonical":"bool"},"parameters":[{"name":"DPuv","type":"const gp_Vec *","canonical":"const gp_Vec *","category":"pointer","direction":"in"},{"name":"EpsUV","type":"const double *","canonical":"const double *","category":"pointer","direction":"in"},{"name":"Tgduv","type":"double *","canonical":"double *","category":"pointer","direction":"in"},{"name":"TabIso","type":"IntImp_ConstIsoparametric *","canonical":"IntImp_ConstIsoparametric *","category":"pointer","direction":"in"}],"linkage":"exported","line":23,"doc":"","analysis":{"obstacles":["raw pointer"],"returnsReference":false,"returnCategory":"number"},"status":"inventoried","header":"IntImp_ComputeTangence.hxx"}
+],
+"enums":[
+{"name":"IntImp_ConstIsoparametric","scoped":false,"header":"IntImp_ConstIsoparametric.hxx","doc":"","constants":[{"name":"IntImp_UIsoparametricOnCaro1","value":"0"},{"name":"IntImp_VIsoparametricOnCaro1","value":"1"},{"name":"IntImp_UIsoparametricOnCaro2","value":"2"},{"name":"IntImp_VIsoparametricOnCaro2","value":"3"}]}
+],
+"typedefs":[],
+"variables":[]}

@@ -1,0 +1,1270 @@
+{
+ "occt": "8.0.2",
+ "generator": "0.1.0",
+ "clang": "19.1.5",
+ "target": "x86_64-pc-windows-msvc",
+ "standard": "c++17",
+ "definitions": [
+  "UNICODE",
+  "_UNICODE",
+  "HAVE_FREETYPE",
+  "HAVE_VTK",
+  "HAVE_FREEIMAGE",
+  "HAVE_OPENVR",
+  "HAVE_FFMPEG",
+  "HAVE_OPENGL_EXT",
+  "HAVE_GLES2_EXT",
+  "HAVE_D3D",
+  "HAVE_TBB",
+  "HAVE_RAPIDJSON",
+  "HAVE_DRACO",
+  "_CRT_SECURE_NO_WARNINGS",
+  "_CRT_NONSTDC_NO_DEPRECATE",
+  "NOMINMAX",
+  "__TBB_NO_IMPLICIT_LINKAGE",
+  "__TBBMALLOC_NO_IMPLICIT_LINKAGE",
+  "HAVE_TK",
+  "VTK_OPENGL2_BACKEND",
+  "NDEBUG",
+  "No_Exception"
+ ],
+ "includeFolders": [
+  "opencascade-8.0.2-vc14-64/inc",
+  "3rdparty-vc14-64/jemalloc-vc14-64/include",
+  "3rdparty-vc14-64/tbb-2021.13.0-x64/include"
+ ],
+ "headers": {
+  "declared": 7090,
+  "inlineFiles": 388,
+  "selected": 7090,
+  "parsed": 7058,
+  "unparsed": 32
+ },
+ "declarations": {
+  "classes": 5474,
+  "classTemplates": 189,
+  "enums": 452,
+  "typedefs": 4367,
+  "variables": 67,
+  "instantiationsSeen": 7812,
+  "namespaces": [
+   "",
+   "BRepGraphInc",
+   "BRepGraphInc_Load",
+   "BRepGraph_DefsIterator",
+   "BRepGraph_IteratorDetail",
+   "BRepGraph_RefsIterator",
+   "BRepGraph_ReverseIterator",
+   "BVH",
+   "ExtremaPC",
+   "Geom2dEval_RepCurveDesc",
+   "Geom2dGridEval",
+   "GeomEval_RepCurveDesc",
+   "GeomEval_RepSurfaceDesc",
+   "GeomGridEval",
+   "Graphic3d_TransformUtils",
+   "IMeshData",
+   "LProp_CurveUtils",
+   "LProp_SurfaceUtils",
+   "MathInteg",
+   "MathLin",
+   "MathOpt",
+   "MathPoly",
+   "MathRoot",
+   "MathSys",
+   "MathUtils",
+   "NCollection_ForwardRangeDetail",
+   "NCollection_ItemsView",
+   "NCollection_MapAlgo",
+   "NCollection_PackedMapAlgo",
+   "NCollection_Primes",
+   "OpenGl",
+   "OpenGl_HashMapInitializer",
+   "OpenGl_Raytrace",
+   "RWObj_Tools",
+   "TopoDS",
+   "occ",
+   "opencascade",
+   "std",
+   "step"
+  ]
+ },
+ "signatures": {
+  "constructors": 7314,
+  "methods": 47524,
+  "staticMethods": 9982,
+  "conversions": 155,
+  "freeFunctions": 832,
+  "friendFunctions": 45,
+  "templateMembers": 2749,
+  "deleted": 302,
+  "implicit": 4923,
+  "destructors": 486,
+  "allocationOperators": 12999,
+  "nonPublicMembers": 37278,
+  "exported": 47045,
+  "inline": 17085,
+  "declarationOnly": 466,
+  "pureVirtual": 1085,
+  "exportedWithoutSymbol": 125,
+  "exportedFewerSymbols": 46,
+  "withoutObstacle": 61234,
+  "obstacles": {
+   "C++ stream": 1135,
+   "raw pointer": 1233,
+   "type outside the catalogue": 534,
+   "rvalue reference": 82,
+   "type of the C++ standard library": 96,
+   "callback": 40,
+   "variable number of arguments": 6
+  },
+  "outParameters": 13629,
+  "referenceReturns": 10556,
+  "handles": 20027,
+  "defaults": 5226,
+  "defaultsRead": 5223,
+  "deprecated": 266,
+  "abstractConstructors": 59
+ },
+ "headersWithErrors": {
+  "XCAFDoc_AssemblyIterator.hxx": 1,
+  "IntWalk_PWalking.hxx": 4,
+  "IntWalk_PWalking.lxx": 6,
+  "Standard_Handle.hxx": 1,
+  "StepToTopoDS_Builder.hxx": 24,
+  "StepToTopoDS_MakeTransformed.hxx": 6,
+  "StepToTopoDS_TranslateCompositeCurve.hxx": 8,
+  "StepToTopoDS_TranslateCurveBoundedSurface.hxx": 4,
+  "StepToTopoDS_TranslateEdge.hxx": 8,
+  "StepToTopoDS_TranslateEdgeLoop.hxx": 4,
+  "StepToTopoDS_TranslateFace.hxx": 14,
+  "StepToTopoDS_TranslatePolyLoop.hxx": 4,
+  "StepToTopoDS_TranslateShell.hxx": 4,
+  "StepToTopoDS_TranslateSolid.hxx": 2,
+  "StepToTopoDS_TranslateVertex.hxx": 4,
+  "StepToTopoDS_TranslateVertexLoop.hxx": 4,
+  "MathLin_Jacobi.hxx": 1,
+  "OpenGl_GLESExtensions.hxx": 426,
+  "ChFiKPart_ComputeData_ChPlnCon.hxx": 1,
+  "ChFiKPart_ComputeData_ChPlnCyl.hxx": 2,
+  "ChFiKPart_ComputeData_ChPlnPln.hxx": 1
+ },
+ "bindings": {
+  "generated": 0,
+  "compiled": 0,
+  "tested": 0,
+  "exposed": 0
+ },
+ "exportedSymbols": {
+  "TKBin": 110,
+  "TKBinL": 305,
+  "TKBinTObj": 52,
+  "TKBinXCAF": 129,
+  "TKBO": 961,
+  "TKBool": 2713,
+  "TKBRep": 1785,
+  "TKCAF": 479,
+  "TKCDF": 464,
+  "TKD3DHost": 49,
+  "TKD3DHostTest": 2,
+  "TKDCAF": 329,
+  "TKDE": 108,
+  "TKDECascade": 70,
+  "TKDEGLTF": 153,
+  "TKDEIGES": 4316,
+  "TKDEOBJ": 86,
+  "TKDEPLY": 50,
+  "TKDESTEP": 7762,
+  "TKDESTL": 74,
+  "TKDEVRML": 659,
+  "TKDraw": 548,
+  "TKernel": 1619,
+  "TKExpress": 578,
+  "TKFeat": 272,
+  "TKFillet": 1382,
+  "TKG2d": 823,
+  "TKG3d": 1892,
+  "TKGeomAlgo": 3281,
+  "TKGeomBase": 2653,
+  "TKHelix": 61,
+  "TKHLR": 700,
+  "TKIVtk": 213,
+  "TKIVtkDraw": 61,
+  "TKLCAF": 1245,
+  "TKMath": 1244,
+  "TKMesh": 361,
+  "TKMeshVS": 296,
+  "TKOffset": 480,
+  "TKOpenGl": 740,
+  "TKOpenGles": 740,
+  "TKOpenGlesTest": 15,
+  "TKOpenGlTest": 15,
+  "TKPrim": 383,
+  "TKQADraw": 65,
+  "TKRWMesh": 61,
+  "TKService": 1228,
+  "TKShHealing": 1214,
+  "TKStd": 209,
+  "TKStdL": 89,
+  "TKTObj": 293,
+  "TKTObjDRAW": 16,
+  "TKTopAlgo": 1873,
+  "TKTopTest": 219,
+  "TKV3d": 2489,
+  "TKVCAF": 196,
+  "TKViewerTest": 102,
+  "TKXCAF": 946,
+  "TKXDEDRAW": 37,
+  "TKXMesh": 7,
+  "TKXml": 83,
+  "TKXmlL": 264,
+  "TKXmlTObj": 46,
+  "TKXmlXCAF": 102,
+  "TKXSBase": 2687,
+  "TKXSDRAW": 58,
+  "TKXSDRAWDE": 16,
+  "TKXSDRAWGLTF": 11,
+  "TKXSDRAWIGES": 11,
+  "TKXSDRAWOBJ": 11,
+  "TKXSDRAWPLY": 11,
+  "TKXSDRAWSTEP": 12,
+  "TKXSDRAWSTL": 42,
+  "TKXSDRAWVRML": 13
+ },
+ "modules": {
+  "ModelingData": {
+   "TKG2d": {
+    "packages": [
+     "Adaptor2d",
+     "Geom2d",
+     "Geom2dAdaptor",
+     "Geom2dEval",
+     "Geom2dGridEval",
+     "Geom2dHash"
+    ],
+    "headers": 46,
+    "classes": 53,
+    "signatures": 968
+   },
+   "TKG3d": {
+    "packages": [
+     "Adaptor3d",
+     "AdvApprox",
+     "Geom",
+     "GeomAdaptor",
+     "GeomEval",
+     "GeomGridEval",
+     "GeomHash",
+     "TopAbs"
+    ],
+    "headers": 109,
+    "classes": 114,
+    "signatures": 2304
+   },
+   "TKGeomBase": {
+    "packages": [
+     "AdvApp2Var",
+     "AppCont",
+     "AppDef",
+     "AppParCurves",
+     "Approx",
+     "BndLib",
+     "CPnts",
+     "Extrema",
+     "ExtremaPC",
+     "FEmTool",
+     "GC",
+     "gce",
+     "GCPnts",
+     "Geom2dConvert",
+     "GeomBndLib",
+     "GeomConvert",
+     "GeomLib",
+     "GeomLProp",
+     "GeomProjLib",
+     "GeomTools",
+     "GProp",
+     "Hermit",
+     "IntAna",
+     "IntAna2d",
+     "LProp",
+     "ProjLib"
+    ],
+    "headers": 411,
+    "classes": 323,
+    "signatures": 3081
+   },
+   "TKBRep": {
+    "packages": [
+     "BinTools",
+     "BRep",
+     "BRepAdaptor",
+     "BRepGraph",
+     "BRepGraphInc",
+     "BRepLProp",
+     "BRepTools",
+     "TopExp",
+     "TopoDS",
+     "TopTools"
+    ],
+    "headers": 186,
+    "classes": 215,
+    "signatures": 2498
+   }
+  },
+  "Visualization": {
+   "TKV3d": {
+    "packages": [
+     "AIS",
+     "DsgPrs",
+     "Prs3d",
+     "PrsDim",
+     "PrsMgr",
+     "Select3D",
+     "SelectBasics",
+     "SelectMgr",
+     "StdPrs",
+     "StdSelect",
+     "V3d"
+    ],
+    "headers": 302,
+    "classes": 227,
+    "signatures": 3660
+   },
+   "TKService": {
+    "packages": [
+     "Aspect",
+     "Font",
+     "Graphic3d",
+     "Image",
+     "Media",
+     "Wasm",
+     "WNT",
+     "Xw"
+    ],
+    "headers": 257,
+    "classes": 170,
+    "signatures": 2781
+   },
+   "TKD3DHost": {
+    "packages": [
+     "D3DHost"
+    ],
+    "headers": 4,
+    "classes": 4,
+    "signatures": 41
+   },
+   "TKIVtk": {
+    "packages": [
+     "IVtk",
+     "IVtkOCC",
+     "IVtkTools"
+    ],
+    "headers": 18,
+    "classes": 3,
+    "signatures": 32
+   },
+   "TKMeshVS": {
+    "packages": [
+     "MeshVS"
+    ],
+    "headers": 47,
+    "classes": 25,
+    "signatures": 312
+   },
+   "TKOpenGl": {
+    "packages": [
+     "OpenGl"
+    ],
+    "headers": 100,
+    "classes": 113,
+    "signatures": 1229
+   }
+  },
+  "DataExchange": {
+   "TKDESTEP": {
+    "packages": [
+     "APIHeaderSection",
+     "DESTEP",
+     "GeomToStep",
+     "HeaderSection",
+     "RWHeaderSection",
+     "StepAP203",
+     "StepAP209",
+     "StepAP214",
+     "StepAP242",
+     "StepBasic",
+     "STEPCAFControl",
+     "STEPConstruct",
+     "STEPControl",
+     "StepData",
+     "StepDimTol",
+     "STEPEdit",
+     "StepElement",
+     "StepFEA",
+     "StepGeom",
+     "StepKinematics",
+     "StepRepr",
+     "StepSelect",
+     "STEPSelections",
+     "StepShape",
+     "StepTidy",
+     "StepToGeom",
+     "StepToTopoDS",
+     "StepVisual",
+     "TopoDSToStep"
+    ],
+    "headers": 1330,
+    "classes": 1028,
+    "signatures": 8735
+   },
+   "TKBinXCAF": {
+    "packages": [
+     "BinMXCAFDoc",
+     "BinXCAFDrivers"
+    ],
+    "headers": 18,
+    "classes": 18,
+    "signatures": 113
+   },
+   "TKDEIGES": {
+    "packages": [
+     "BRepToIGES",
+     "BRepToIGESBRep",
+     "DEIGES",
+     "Geom2dToIGES",
+     "GeomToIGES",
+     "IGESAppli",
+     "IGESBasic",
+     "IGESCAFControl",
+     "IGESControl",
+     "IGESConvGeom",
+     "IGESData",
+     "IGESDefs",
+     "IGESDimen",
+     "IGESDraw",
+     "IGESGeom",
+     "IGESGraph",
+     "IGESSelect",
+     "IGESSolid",
+     "IGESToBRep"
+    ],
+    "headers": 503,
+    "classes": 455,
+    "signatures": 4607
+   },
+   "TKDE": {
+    "packages": [
+     "DE"
+    ],
+    "headers": 8,
+    "classes": 9,
+    "signatures": 128
+   },
+   "TKDECascade": {
+    "packages": [
+     "DEBREP",
+     "DEXCAF"
+    ],
+    "headers": 4,
+    "classes": 4,
+    "signatures": 60
+   },
+   "TKDEGLTF": {
+    "packages": [
+     "DEGLTF",
+     "RWGltf"
+    ],
+    "headers": 25,
+    "classes": 15,
+    "signatures": 133
+   },
+   "TKDEOBJ": {
+    "packages": [
+     "DEOBJ",
+     "RWObj"
+    ],
+    "headers": 14,
+    "classes": 13,
+    "signatures": 104
+   },
+   "TKDEPLY": {
+    "packages": [
+     "DEPLY",
+     "RWPly"
+    ],
+    "headers": 4,
+    "classes": 4,
+    "signatures": 73
+   },
+   "TKDESTL": {
+    "packages": [
+     "DESTL",
+     "RWStl",
+     "StlAPI"
+    ],
+    "headers": 7,
+    "classes": 7,
+    "signatures": 75
+   },
+   "TKDEVRML": {
+    "packages": [
+     "DEVRML",
+     "Vrml",
+     "VrmlAPI",
+     "VrmlConverter",
+     "VrmlData"
+    ],
+    "headers": 105,
+    "classes": 85,
+    "signatures": 869
+   },
+   "TKXSBase": {
+    "packages": [
+     "IFGraph",
+     "IFSelect",
+     "Interface",
+     "MoniTool",
+     "Transfer",
+     "TransferBRep",
+     "XSAlgo",
+     "XSControl"
+    ],
+    "headers": 252,
+    "classes": 204,
+    "signatures": 2926
+   },
+   "TKRWMesh": {
+    "packages": [
+     "RWMesh"
+    ],
+    "headers": 13,
+    "classes": 11,
+    "signatures": 174
+   },
+   "TKXCAF": {
+    "packages": [
+     "XCAFApp",
+     "XCAFDimTolObjects",
+     "XCAFDoc",
+     "XCAFNoteObjects",
+     "XCAFPrs",
+     "XCAFView"
+    ],
+    "headers": 79,
+    "classes": 53,
+    "signatures": 1135
+   },
+   "TKXmlXCAF": {
+    "packages": [
+     "XmlMXCAFDoc",
+     "XmlXCAFDrivers"
+    ],
+    "headers": 18,
+    "classes": 18,
+    "signatures": 112
+   }
+  },
+  "ModelingAlgorithms": {
+   "TKGeomAlgo": {
+    "packages": [
+     "AppBlend",
+     "ApproxInt",
+     "FairCurve",
+     "GccAna",
+     "GccEnt",
+     "GccInt",
+     "Geom2dAPI",
+     "Geom2dGcc",
+     "Geom2dHatch",
+     "Geom2dInt",
+     "GeomAPI",
+     "GeomFill",
+     "GeomInt",
+     "GeomPlate",
+     "Hatch",
+     "HatchGen",
+     "IntCurve",
+     "IntCurveSurface",
+     "Intf",
+     "IntImpParGen",
+     "IntPatch",
+     "IntPolyh",
+     "IntRes2d",
+     "IntStart",
+     "IntSurf",
+     "IntWalk",
+     "Law",
+     "LocalAnalysis",
+     "NLPlate",
+     "Plate",
+     "TopTrans"
+    ],
+    "headers": 434,
+    "classes": 343,
+    "signatures": 4092
+   },
+   "TKTopAlgo": {
+    "packages": [
+     "Bisector",
+     "BRepApprox",
+     "BRepBndLib",
+     "BRepBuilderAPI",
+     "BRepCheck",
+     "BRepClass",
+     "BRepClass3d",
+     "BRepExtrema",
+     "BRepGProp",
+     "BRepIntCurveSurface",
+     "BRepLib",
+     "BRepMAT2d",
+     "BRepTopAdaptor",
+     "IntCurvesFace",
+     "MAT",
+     "MAT2d"
+    ],
+    "headers": 201,
+    "classes": 161,
+    "signatures": 2106
+   },
+   "TKOffset": {
+    "packages": [
+     "BiTgte",
+     "BRepOffset",
+     "BRepOffsetAPI",
+     "Draft"
+    ],
+    "headers": 47,
+    "classes": 32,
+    "signatures": 464
+   },
+   "TKFillet": {
+    "packages": [
+     "Blend",
+     "BlendFunc",
+     "BRepBlend",
+     "BRepFilletAPI",
+     "ChFi2d",
+     "ChFi3d",
+     "ChFiDS",
+     "ChFiKPart",
+     "FilletSurf"
+    ],
+    "headers": 143,
+    "classes": 87,
+    "signatures": 1828
+   },
+   "TKBO": {
+    "packages": [
+     "BOPAlgo",
+     "BOPDS",
+     "BOPTools",
+     "BRepAlgoAPI",
+     "IntTools"
+    ],
+    "headers": 149,
+    "classes": 138,
+    "signatures": 1334
+   },
+   "TKBool": {
+    "packages": [
+     "BRepAlgo",
+     "BRepFill",
+     "BRepProj",
+     "TopOpeBRep",
+     "TopOpeBRepBuild",
+     "TopOpeBRepDS",
+     "TopOpeBRepTool"
+    ],
+    "headers": 266,
+    "classes": 170,
+    "signatures": 2537
+   },
+   "TKFeat": {
+    "packages": [
+     "BRepFeat",
+     "LocOpe"
+    ],
+    "headers": 43,
+    "classes": 35,
+    "signatures": 363
+   },
+   "TKMesh": {
+    "packages": [
+     "BRepMesh",
+     "BRepMeshData",
+     "IMeshData",
+     "IMeshTools"
+    ],
+    "headers": 89,
+    "classes": 85,
+    "signatures": 636
+   },
+   "TKPrim": {
+    "packages": [
+     "BRepPreviewAPI",
+     "BRepPrim",
+     "BRepPrimAPI",
+     "BRepSweep",
+     "Sweep"
+    ],
+    "headers": 36,
+    "classes": 35,
+    "signatures": 414
+   },
+   "TKHLR": {
+    "packages": [
+     "Contap",
+     "HLRAlgo",
+     "HLRAppli",
+     "HLRBRep",
+     "HLRTopoBRep",
+     "Intrv",
+     "TopBas",
+     "TopCnx"
+    ],
+    "headers": 132,
+    "classes": 95,
+    "signatures": 1437
+   },
+   "TKExpress": {
+    "packages": [
+     "Expr",
+     "ExprIntrp"
+    ],
+    "headers": 78,
+    "classes": 65,
+    "signatures": 687
+   },
+   "TKHelix": {
+    "packages": [
+     "HelixBRep",
+     "HelixGeom"
+    ],
+    "headers": 7,
+    "classes": 7,
+    "signatures": 51
+   },
+   "TKShHealing": {
+    "packages": [
+     "ShapeAlgo",
+     "ShapeAnalysis",
+     "ShapeBuild",
+     "ShapeConstruct",
+     "ShapeCustom",
+     "ShapeExtend",
+     "ShapeFix",
+     "ShapeProcess",
+     "ShapeProcessAPI",
+     "ShapeUpgrade"
+    ],
+    "headers": 121,
+    "classes": 111,
+    "signatures": 1552
+   },
+   "TKXMesh": {
+    "packages": [
+     "XBRepMesh"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 5
+   }
+  },
+  "ApplicationFramework": {
+   "TKCAF": {
+    "packages": [
+     "AppStd",
+     "TDataXtd",
+     "TNaming"
+    ],
+    "headers": 54,
+    "classes": 38,
+    "signatures": 524
+   },
+   "TKLCAF": {
+    "packages": [
+     "AppStdL",
+     "TDataStd",
+     "TDF",
+     "TDocStd",
+     "TFunction"
+    ],
+    "headers": 138,
+    "classes": 95,
+    "signatures": 1443
+   },
+   "TKBin": {
+    "packages": [
+     "BinDrivers",
+     "BinMDataXtd",
+     "BinMNaming"
+    ],
+    "headers": 14,
+    "classes": 13,
+    "signatures": 95
+   },
+   "TKBinL": {
+    "packages": [
+     "BinLDrivers",
+     "BinMDataStd",
+     "BinMDF",
+     "BinMDocStd",
+     "BinMFunction",
+     "BinObjMgt"
+    ],
+    "headers": 54,
+    "classes": 42,
+    "signatures": 350
+   },
+   "TKBinTObj": {
+    "packages": [
+     "BinTObjDrivers"
+    ],
+    "headers": 8,
+    "classes": 8,
+    "signatures": 48
+   },
+   "TKCDF": {
+    "packages": [
+     "CDF",
+     "CDM",
+     "LDOM",
+     "LDOMBasicString",
+     "LDOMParser",
+     "PCDM",
+     "UTL"
+    ],
+    "headers": 66,
+    "classes": 50,
+    "signatures": 525
+   },
+   "TKStd": {
+    "packages": [
+     "ShapePersistent",
+     "StdDrivers",
+     "StdObject",
+     "StdPersistent",
+     "StdStorage"
+    ],
+    "headers": 42,
+    "classes": 34,
+    "signatures": 377
+   },
+   "TKStdL": {
+    "packages": [
+     "StdLDrivers",
+     "StdLPersistent",
+     "StdObjMgt"
+    ],
+    "headers": 24,
+    "classes": 24,
+    "signatures": 111
+   },
+   "TKTObj": {
+    "packages": [
+     "TObj"
+    ],
+    "headers": 23,
+    "classes": 20,
+    "signatures": 284
+   },
+   "TKVCAF": {
+    "packages": [
+     "TPrsStd"
+    ],
+    "headers": 12,
+    "classes": 11,
+    "signatures": 162
+   },
+   "TKXml": {
+    "packages": [
+     "XmlDrivers",
+     "XmlMDataXtd",
+     "XmlMNaming"
+    ],
+    "headers": 14,
+    "classes": 14,
+    "signatures": 89
+   },
+   "TKXmlL": {
+    "packages": [
+     "XmlLDrivers",
+     "XmlMDataStd",
+     "XmlMDF",
+     "XmlMDocStd",
+     "XmlMFunction",
+     "XmlObjMgt"
+    ],
+    "headers": 51,
+    "classes": 45,
+    "signatures": 298
+   },
+   "TKXmlTObj": {
+    "packages": [
+     "XmlTObjDrivers"
+    ],
+    "headers": 8,
+    "classes": 8,
+    "signatures": 48
+   }
+  },
+  "FoundationClasses": {
+   "TKMath": {
+    "packages": [
+     "Bnd",
+     "BSplCLib",
+     "BSplSLib",
+     "BVH",
+     "Convert",
+     "CSLib",
+     "ElCLib",
+     "ElSLib",
+     "gp",
+     "math",
+     "MathUtils",
+     "PLib",
+     "Poly",
+     "TopLoc"
+    ],
+    "headers": 229,
+    "classes": 265,
+    "signatures": 3315
+   },
+   "TKernel": {
+    "packages": [
+     "FSD",
+     "Message",
+     "NCollection",
+     "OSD",
+     "Plugin",
+     "Quantity",
+     "Resource",
+     "Standard",
+     "Storage",
+     "TCollection",
+     "Units",
+     "UnitsAPI",
+     "UnitsMethods"
+    ],
+    "headers": 337,
+    "classes": 259,
+    "signatures": 2703
+   }
+  },
+  "Draw": {
+   "TKTopTest": {
+    "packages": [
+     "BOPTest",
+     "BRepTest",
+     "DrawFairCurve",
+     "GeometryTest",
+     "GeomliteTest",
+     "HLRTest",
+     "MeshTest",
+     "SWDRAW"
+    ],
+    "headers": 28,
+    "classes": 28,
+    "signatures": 231
+   },
+   "TKD3DHostTest": {
+    "packages": [
+     "D3DHostTest"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 2
+   },
+   "TKDraw": {
+    "packages": [
+     "DBRep",
+     "Draw",
+     "DrawTrSurf"
+    ],
+    "headers": 61,
+    "classes": 51,
+    "signatures": 735
+   },
+   "TKDCAF": {
+    "packages": [
+     "DDataStd",
+     "DDF",
+     "DDocStd",
+     "DNaming",
+     "DPrsStd",
+     "DrawDim"
+    ],
+    "headers": 36,
+    "classes": 34,
+    "signatures": 315
+   },
+   "TKIVtkDraw": {
+    "packages": [
+     "IVtkDraw"
+    ],
+    "headers": 3,
+    "classes": 1,
+    "signatures": 5
+   },
+   "TKOpenGlesTest": {
+    "packages": [
+     "OpenGlTest"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 2
+   },
+   "TKQADraw": {
+    "packages": [
+     "QABugs",
+     "QADNaming",
+     "QADraw"
+    ],
+    "headers": 3,
+    "classes": 3,
+    "signatures": 33
+   },
+   "TKTObjDRAW": {
+    "packages": [
+     "TObjDRAW"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 2
+   },
+   "TKViewerTest": {
+    "packages": [
+     "ViewerTest"
+    ],
+    "headers": 6,
+    "classes": 7,
+    "signatures": 114
+   },
+   "TKXDEDRAW": {
+    "packages": [
+     "XDEDRAW"
+    ],
+    "headers": 9,
+    "classes": 9,
+    "signatures": 10
+   },
+   "TKXSDRAW": {
+    "packages": [
+     "XSDRAW"
+    ],
+    "headers": 3,
+    "classes": 3,
+    "signatures": 48
+   },
+   "TKXSDRAWDE": {
+    "packages": [
+     "XSDRAWDE"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWGLTF": {
+    "packages": [
+     "XSDRAWGLTF"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWIGES": {
+    "packages": [
+     "XSDRAWIGES"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWOBJ": {
+    "packages": [
+     "XSDRAWOBJ"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWPLY": {
+    "packages": [
+     "XSDRAWPLY"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWSTEP": {
+    "packages": [
+     "XSDRAWSTEP"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   },
+   "TKXSDRAWSTL": {
+    "packages": [
+     "XSDRAWSTL"
+    ],
+    "headers": 4,
+    "classes": 4,
+    "signatures": 30
+   },
+   "TKXSDRAWVRML": {
+    "packages": [
+     "XSDRAWVRML"
+    ],
+    "headers": 1,
+    "classes": 1,
+    "signatures": 1
+   }
+  },
+  "(no exported class)": {
+   "(none)": {
+    "packages": [
+     "Cocoa",
+     "ExprIntrp.tab",
+     "FlexLexer",
+     "GCE2d",
+     "GeomAbs",
+     "IGESFile",
+     "igesread",
+     "IntImp",
+     "IVtkVTK",
+     "LDOMString",
+     "MathInteg",
+     "MathLin",
+     "MathOpt",
+     "MathPoly",
+     "MathRoot",
+     "MathSys",
+     "ModelDefinitions",
+     "Precision",
+     "StdFail",
+     "step.tab",
+     "StepFile",
+     "TColGeom",
+     "TColGeom2d",
+     "TColgp",
+     "TColStd",
+     "TKBool",
+     "TKBRep",
+     "TKDEIGES",
+     "TKDESTEP",
+     "TKernel",
+     "TKMath",
+     "TKMesh",
+     "TKV3d",
+     "TKXSBase",
+     "TShort"
+    ],
+    "headers": 246,
+    "classes": 51,
+    "signatures": 290
+   }
+  }
+ },
+ "parsing": [
+  {
+   "group": 0,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 7
+  },
+  {
+   "group": 1,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 8
+  },
+  {
+   "group": 2,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 11,
+   "seconds": 9
+  },
+  {
+   "group": 3,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 8
+  },
+  {
+   "group": 4,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 1,
+   "seconds": 9
+  },
+  {
+   "group": 5,
+   "headers": 507,
+   "exitCode": 0,
+   "errors": 430,
+   "seconds": 10
+  },
+  {
+   "group": 6,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 9
+  },
+  {
+   "group": 7,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 9
+  },
+  {
+   "group": 8,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 6
+  },
+  {
+   "group": 9,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 10
+  },
+  {
+   "group": 10,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 9
+  },
+  {
+   "group": 11,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 87,
+   "seconds": 9
+  },
+  {
+   "group": 12,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 9
+  },
+  {
+   "group": 13,
+   "headers": 506,
+   "exitCode": 0,
+   "errors": 0,
+   "seconds": 9
+  }
+ ]
+}

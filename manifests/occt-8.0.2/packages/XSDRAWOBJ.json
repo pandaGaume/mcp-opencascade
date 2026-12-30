@@ -1,0 +1,9 @@
+{"occt":"8.0.2","package":"XSDRAWOBJ","toolkit":"TKXSDRAWOBJ","module":"Draw",
+"headers":["XSDRAWOBJ.hxx"],
+"classes":[
+{"name":"XSDRAWOBJ","kind":"class","header":"XSDRAWOBJ.hxx","line":22,"bases":[],"triviallyCopyable":true,"doc":"","signatures":[{"operationId":"XSDRAWOBJ::Factory(Draw_Interpretor &)","kind":"static","name":"Factory","returns":{"type":"void","canonical":"void"},"parameters":[{"name":"theDI","type":"Draw_Interpretor &","canonical":"Draw_Interpretor &","category":"class","direction":"inout"}],"linkage":"exported","line":27,"doc":"Loads all Draw commands of XSDRAWOBJ. Used for plugin.","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"void"},"status":"inventoried"}],"fields":[],"enums":[],"typedefs":[],"nested":[],"hiddenMembers":{"protected":0,"private":6}}
+],
+"functions":[],
+"enums":[],
+"typedefs":[],
+"variables":[]}

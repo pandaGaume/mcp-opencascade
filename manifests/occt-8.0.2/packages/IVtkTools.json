@@ -1,0 +1,7 @@
+{"occt":"8.0.2","package":"IVtkTools","toolkit":"TKIVtk","module":"Visualization",
+"headers":["IVtkTools.hxx","IVtkTools_DisplayModeFilter.hxx","IVtkTools_ShapeDataSource.hxx","IVtkTools_ShapeObject.hxx","IVtkTools_ShapePicker.hxx","IVtkTools_SubPolyDataFilter.hxx"],
+"classes":[],
+"functions":[],
+"enums":[],
+"typedefs":[],
+"variables":[]}

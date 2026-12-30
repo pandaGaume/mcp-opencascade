@@ -1,0 +1,9 @@
+{"occt":"8.0.2","package":"BRepPreviewAPI","toolkit":"TKPrim","module":"ModelingAlgorithms",
+"headers":["BRepPreviewAPI_MakeBox.hxx"],
+"classes":[
+{"name":"BRepPreviewAPI_MakeBox","kind":"class","header":"BRepPreviewAPI_MakeBox.hxx","line":29,"bases":[{"name":"BRepPrimAPI_MakeBox","access":"public","isVirtual":false}],"polymorphic":true,"doc":"Builds a valid box, if points fulfill the conditions of a valid box. And allows to build a preview, otherwise. There are 4 cases: 1 - preview can be a vertex if thin box in all directions is a point; 2 - preview can be an edge if thin box in two directions is a point; 3 - preview can be a rectangular face if thin box in only one direction is a point; 4 - preview can be a valid box if point values fulfill the conditions of a valid box.","signatures":[{"operationId":"BRepPreviewAPI_MakeBox::BRepPreviewAPI_MakeBox()","kind":"constructor","name":"BRepPreviewAPI_MakeBox","returns":null,"parameters":[],"linkage":"inline","line":33,"doc":"Constructor","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"void"},"status":"inventoried"},{"operationId":"BRepPreviewAPI_MakeBox::Build(const Message_ProgressRange &)","kind":"method","name":"Build","returns":{"type":"void","canonical":"void"},"parameters":[{"name":"theRange","type":"const Message_ProgressRange &","canonical":"const Message_ProgressRange &","category":"class","direction":"in","default":"Message_ProgressRange()"}],"linkage":"exported","line":36,"doc":"Creates a preview depending on point values.","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"void"},"status":"inventoried"}],"fields":[],"enums":[],"typedefs":[],"nested":[],"hiddenMembers":{"protected":0,"private":6}}
+],
+"functions":[],
+"enums":[],
+"typedefs":[],
+"variables":[]}

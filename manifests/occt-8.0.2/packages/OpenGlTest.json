@@ -1,0 +1,9 @@
+{"occt":"8.0.2","package":"OpenGlTest","toolkit":"TKOpenGlesTest","module":"Draw",
+"headers":["OpenGlTest.hxx"],
+"classes":[
+{"name":"OpenGlTest","kind":"class","header":"OpenGlTest.hxx","line":20,"bases":[],"triviallyCopyable":true,"doc":"This package defines a set of Draw commands for testing of TKOpenGl library.","signatures":[{"operationId":"OpenGlTest::Commands(Draw_Interpretor &)","kind":"static","name":"Commands","returns":{"type":"void","canonical":"void"},"parameters":[{"name":"theDI","type":"Draw_Interpretor &","canonical":"Draw_Interpretor &","category":"class","direction":"inout"}],"linkage":"exported","line":26,"doc":"Adds Draw commands to the draw interpreter.","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"void"},"status":"inventoried"},{"operationId":"OpenGlTest::Factory(Draw_Interpretor &)","kind":"static","name":"Factory","returns":{"type":"void","canonical":"void"},"parameters":[{"name":"theDI","type":"Draw_Interpretor &","canonical":"Draw_Interpretor &","category":"class","direction":"inout"}],"linkage":"exported","line":29,"doc":"Plugin entry point function.","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"void"},"status":"inventoried"}],"fields":[],"enums":[],"typedefs":[],"nested":[],"hiddenMembers":{"protected":0,"private":0}}
+],
+"functions":[],
+"enums":[],
+"typedefs":[],
+"variables":[]}

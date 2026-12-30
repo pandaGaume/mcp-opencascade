@@ -1,0 +1,14 @@
+{"occt":"8.0.2","package":"TShort","toolkit":null,"module":null,
+"headers":["TShort_Array1OfShortReal.hxx","TShort_Array2OfShortReal.hxx","TShort_HArray1OfShortReal.hxx","TShort_HArray2OfShortReal.hxx","TShort_HSequenceOfShortReal.hxx","TShort_SequenceOfShortReal.hxx"],
+"classes":[],
+"functions":[],
+"enums":[],
+"typedefs":[
+{"name":"TShort_Array1OfShortReal","type":"NCollection_Array1<float>","canonical":"NCollection_Array1<float>","header":"TShort_Array1OfShortReal.hxx"},
+{"name":"TShort_Array2OfShortReal","type":"NCollection_Array2<float>","canonical":"NCollection_Array2<float>","header":"TShort_Array2OfShortReal.hxx"},
+{"name":"TShort_HArray1OfShortReal","type":"NCollection_HArray1<float>","canonical":"NCollection_HArray1<float>","header":"TShort_HArray1OfShortReal.hxx"},
+{"name":"TShort_HArray2OfShortReal","type":"NCollection_HArray2<float>","canonical":"NCollection_HArray2<float>","header":"TShort_HArray2OfShortReal.hxx"},
+{"name":"TShort_SequenceOfShortReal","type":"NCollection_Sequence<float>","canonical":"NCollection_Sequence<float>","header":"TShort_SequenceOfShortReal.hxx"},
+{"name":"TShort_HSequenceOfShortReal","type":"NCollection_HSequence<float>","canonical":"NCollection_HSequence<float>","header":"TShort_HSequenceOfShortReal.hxx"}
+],
+"variables":[]}

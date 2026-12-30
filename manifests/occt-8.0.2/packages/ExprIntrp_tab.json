@@ -1,0 +1,16 @@
+{"occt":"8.0.2","package":"ExprIntrp.tab","toolkit":null,"module":null,
+"headers":["ExprIntrp.tab.h"],
+"classes":[],
+"functions":[
+{"operationId":"ExprIntrpparse()","kind":"function","name":"ExprIntrpparse","returns":{"type":"int","canonical":"int"},"parameters":[],"linkage":"declaration","line":93,"doc":"","analysis":{"obstacles":[],"returnsReference":false,"returnCategory":"number"},"status":"inventoried","header":"ExprIntrp.tab.h"}
+],
+"enums":[
+{"name":"yytokentype","scoped":false,"header":"ExprIntrp.tab.h","doc":"","constants":[{"name":"YYEMPTY","value":"-2"},{"name":"YYEOF","value":"0"},{"name":"YYerror","value":"256"},{"name":"YYUNDEF","value":"257"},{"name":"SUMOP","value":"258"},{"name":"MINUSOP","value":"259"},{"name":"DIVIDEOP","value":"260"},{"name":"EXPOP","value":"261"},{"name":"MULTOP","value":"262"},{"name":"PARENTHESIS","value":"263"},{"name":"BRACKET","value":"264"},{"name":"ENDPARENTHESIS","value":"265"},{"name":"ENDBRACKET","value":"266"},{"name":"VALUE","value":"267"},{"name":"IDENTIFIER","value":"268"},{"name":"COMMA","value":"269"},{"name":"DIFFERENTIAL","value":"270"},{"name":"DERIVATE","value":"271"},{"name":"DERIVKEY","value":"272"},{"name":"ASSIGNOP","value":"273"},{"name":"DEASSIGNKEY","value":"274"},{"name":"EQUALOP","value":"275"},{"name":"RELSEPARATOR","value":"276"},{"name":"CONSTKEY","value":"277"},{"name":"SUMKEY","value":"278"},{"name":"PRODKEY","value":"279"}]}
+],
+"typedefs":[
+{"name":"yytoken_kind_t","type":"enum yytokentype","canonical":"yytokentype","header":"ExprIntrp.tab.h"},
+{"name":"YYSTYPE","type":"int","canonical":"int","header":"ExprIntrp.tab.h"}
+],
+"variables":[
+{"name":"ExprIntrplval","type":"YYSTYPE","canonical":"int","header":"ExprIntrp.tab.h"}
+]}
