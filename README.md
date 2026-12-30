@@ -30,7 +30,7 @@ compiled or tested.
 | Native build of the service, Visual Studio 2022, Release, x64 | done, `c/` |
 | Diagnostic tool `occt.catalog.info`, over stdio and behind the broker | done, tested |
 | Reference test (cylinder minus cylinder, 2275 pi mm3), native run | done, passed |
-| Continuous integration | written, `.github/workflows/ci.yml`, not run yet |
+| Continuous integration | `.github/workflows/ci.yml`, passed on 30 December 2026 (scripts on Linux, reference test on Windows) |
 | Codecs, dispatcher, RAW and STATEFUL tools | not started |
 
 ## Layout

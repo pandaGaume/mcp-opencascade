@@ -165,7 +165,7 @@ document that is not confirmed.
 | P0 | Decisions on generation, codecs, state, transport, security | this document, as proposals |
 | P0 | Native build of the service | done with Visual Studio 2022, Release, x64 (section 9) |
 | P0 | Diagnostic MCP call | done: `occt.catalog.info`, over stdio and behind a broker (section 9) |
-| P0 | Continuous integration | written, `.github/workflows/ci.yml`; not run yet. It builds the reference test, not the service: the CyanMycelium checkout is not public |
+| P0 | Continuous integration | `.github/workflows/ci.yml`, passed on 30 December 2026 for commits `555921e` and `c160f85`: the scripts on Linux, the reference test on Windows (1 test of 1). It builds the reference test, not the service: the CyanMycelium checkout is not public |
 | P0 | Reference test, native run | done: relative error below 1e-12 for a tolerance of 1e-6 |
 | P1 | AST extractor, complete manifest, classification | inventory done; the statuses `raw`, `stateful_only`, `unsupported` are not assigned |
 | P1 | Generated dispatcher, codecs, catalogue and invoke tools | not started |
@@ -221,4 +221,4 @@ Limits of P0:
 - The OCCT messages are sent to the standard error, because the standard output carries the MCP frames of the stdio transport.
 - The service has no skill, no resource and no quota. The broker of the test is open: no authorization is tested.
 - The in-memory tests and the stdio test stay: they need no broker and no port.
-- The continuous integration was not run: nothing was pushed after it was written.
+- The continuous integration runs the reference test alone. The six tests of the service run on a workstation only.
