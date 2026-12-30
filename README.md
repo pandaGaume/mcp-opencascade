@@ -1,8 +1,18 @@
+[![mcp-broker 1.18.0](docs/assets/mcp-broker-badge.svg)](https://github.com/pandaGaume/mcp-broker) [![CI](https://github.com/pandaGaume/mcp-opencascade/actions/workflows/ci.yml/badge.svg)](https://github.com/pandaGaume/mcp-opencascade/actions/workflows/ci.yml) [![OCCT 8.0.2](https://img.shields.io/badge/OCCT-8.0.2-357a40)](https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_2) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue)](docs/en-US/architecture.md)
+
+<p align="center">
+  <img src="docs/assets/logo.png" alt="MCP OpenCascade panda holding a glowing solid with a hole, with an orange curve and its control points on its chest" width="180" />
+  <img src="docs/assets/mcp-broker-family.png" alt="MCP Broker Family" width="64" height="64" />
+</p>
+
 # mcp-opencascade
 
 A generic MCP service over [Open CASCADE Technology](https://dev.opencascade.org/) (OCCT), in native C++. It is meant to publish
 the public interface of the installed OCCT at two levels that share one catalogue and one set of bindings: RAW (a call carries
 its values and nothing is kept) and STATEFUL (the service keeps native objects in workspaces and calls carry typed references).
+
+> **Working with an AI coding agent?** Point it at **[AGENTS.md](AGENTS.md)** first: what the service answers today, how to
+> read the catalogue, how to build and test, the rules of the project, and a symptom-to-fix table.
 
 ## State
 
@@ -26,6 +36,7 @@ compiled or tested.
 ## Layout
 
 ```
+AGENTS.md            start here if you are an AI coding agent
 generator/           inventory of the headers, by Clang AST matchers (clang-query)
 manifests/occt-8.0.2 catalogue by package, list of headers left out, coverage report
 generator/emit-summary.mjs  counts of the catalogue compiled into the service
@@ -34,7 +45,8 @@ c/cpp                native service, modelled on mcp-octave: MCP server, table o
 c/tests              native tests
 grammars/default     wording per locale (en, fr)
 node/scripts         installation of the pinned OCCT distribution, compilation of the grammars
-node/tests           live test behind a broker
+node/tests           tests of the service behind a broker, run by ctest
+docs/assets          logo, family emblem, broker badge, and how the logo was made
 docs/en-US           architecture
 ```
 
@@ -61,6 +73,11 @@ cmake -S c -B c/build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
 cmake --build c/build --config Release
 ctest --test-dir c/build -C Release --output-on-failure
 ```
+
+The suite calls the service three ways: in memory, over the standard input and output of the executable, and behind a broker
+(`mcp_opencascade.broker`). The last one starts the built broker of the `mcp-broker` checkout
+(`node/packages/broker/dist/bin.js`) on the loopback port 3917 and stops it; without a built broker the configuration prints a
+warning and the test is not added.
 
 With `-DMCP_OPENCASCADE_SERVICE=OFF` the build needs OCCT alone and produces the reference test only.
 
