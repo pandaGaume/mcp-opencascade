@@ -190,19 +190,22 @@ Measured on 30 December 2026, Windows 11 x64, Visual Studio 2022 (compiler 19.38
 cmake -S c -B c/build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
 cmake --build c/build --config Release
 ctest --test-dir c/build -C Release --output-on-failure
-node node/tests/broker.mjs c/build/bin/Release/mcp-opencascade.exe <mcp-broker>/node/packages/broker/dist/bin.js
 ```
 
 The build needs the checkouts of `mcp-broker` (`MCP_BROKER_ROOT`) and of CyanMycelium (`CYANMYCELIUM_ROOT`) and Node. With
 `-DMCP_OPENCASCADE_SERVICE=OFF` it needs OCCT alone and builds the reference test only. The executables and the DLLs they
 load are written to `c/build/bin/Release`: the OCCT libraries the target links, `tbb12.dll` and `jemalloc.dll`.
 
+The tests of the service go through a broker. `mcp_opencascade.broker` is part of the suite when a built broker is found at
+`<MCP_BROKER_ROOT>/node/packages/broker/dist/bin.js` (or at `MCP_OPENCASCADE_BROKER_BIN`); the configuration prints a warning
+when it is not. The test starts its own broker on the loopback port 3917 in an empty folder and stops it.
+
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `mcp_opencascade.reference.native` | The reference test of decision 12 with OCCT called directly: `BRepPrimAPI_MakeCylinder` twice, `BRepAlgoAPI_Cut`, `BRepCheck_Analyzer`, `BRepGProp::VolumeProperties` | volume 7147.123286917 mm3, expected 7147.123286917 mm3; passed |
 | `mcp_opencascade.mcp.default`, `en-US`, `fr`, `fr-FR` | In memory, no socket: `initialize`, `ping`, `tools/list` with title and output schema in the language of the locale, `occt.catalog.info` with the linked version and the counts, refusal of an unknown argument in the language of the locale, error on an unknown tool | passed (4) |
 | `mcp_opencascade.stdio` | The executable started with `--stdio` and fed four frames on its standard input | passed |
-| `node/tests/broker.mjs` | A broker 1.18.0 started on a loopback port, the executable connected as the provider `mcp-opencascade`, then `tools/list` and `tools/call` through the Streamable HTTP endpoint of the broker | passed |
+| `mcp_opencascade.broker` (`node/tests/broker.mjs`) | A broker 1.18.0 started on a loopback port; for each locale (unset, `en-US`, `fr`, `fr-FR`) the executable connects as the provider `mcp-opencascade` and is called through the Streamable HTTP endpoint of the broker: `server/discover`, `tools/list` (title and description equal to the grammar file, byte for byte), `occt.catalog.info` (versions, counts equal to the manifest), a call without arguments, refusal of an unknown argument with the sentence of the grammar, JSON-RPC error on an unknown tool | passed |
 
 What `occt.catalog.info` returns: the name and the version of the service; the OCCT version asked to `TKernel.dll` at run
 time, the version of the headers the service was compiled with, the version the catalogue was extracted from, and whether the
@@ -216,5 +219,6 @@ Limits of P0:
 - OCCT is compiled with `/EHa` and the service with the default `/EHsc`. Nothing in P0 depends on it; the handling of the
   OCCT signals has to be decided with the first trampolines.
 - The OCCT messages are sent to the standard error, because the standard output carries the MCP frames of the stdio transport.
-- The service has no skill, no resource and no quota. The broker test uses no authorization.
+- The service has no skill, no resource and no quota. The broker of the test is open: no authorization is tested.
+- The in-memory tests and the stdio test stay: they need no broker and no port.
 - The continuous integration was not run: nothing was pushed after it was written.

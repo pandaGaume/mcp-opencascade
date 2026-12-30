@@ -38,3 +38,17 @@ add_test(NAME mcp_opencascade.stdio
         "-DREQUESTS=${CMAKE_CURRENT_SOURCE_DIR}/stdio_requests.jsonl"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/stdio_test.cmake")
 set_tests_properties(mcp_opencascade.stdio PROPERTIES TIMEOUT 60)
+
+# The service behind a broker: the broker is started on a loopback port, the executable connects
+# as its provider once per locale, and the calls go through the Streamable HTTP endpoint of the broker.
+set(MCP_OPENCASCADE_BROKER_BIN "${MCP_BROKER_ROOT}/node/packages/broker/dist/bin.js" CACHE FILEPATH
+    "bin.js of a built @cyanmycelium/mcp-broker")
+if(EXISTS "${MCP_OPENCASCADE_BROKER_BIN}")
+    add_test(NAME mcp_opencascade.broker
+        COMMAND "${NODE_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../../node/tests/broker.mjs"
+            "$<TARGET_FILE:mcp-opencascade>" "${MCP_OPENCASCADE_BROKER_BIN}")
+    set_tests_properties(mcp_opencascade.broker PROPERTIES TIMEOUT 120)
+else()
+    message(WARNING "No built broker at ${MCP_OPENCASCADE_BROKER_BIN}: the test mcp_opencascade.broker is not added. "
+                    "Build the broker in ${MCP_BROKER_ROOT}/node or set MCP_OPENCASCADE_BROKER_BIN.")
+endif()
