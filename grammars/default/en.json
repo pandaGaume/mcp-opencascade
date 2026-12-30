@@ -1,0 +1,16 @@
+{
+    "server": {
+        "description": "Open CASCADE Technology geometry kernel",
+        "instructions": "This service publishes Open CASCADE Technology (OCCT). This version has one diagnostic tool, occt.catalog.info, and no geometry operation yet. Call it to read the version of the linked library and the counts of the catalogue. Parse JSON from content[0].text or read structuredContent."
+    },
+    "tools": {
+        "occt.catalog.info": {
+            "title": "Describe the service and its catalogue",
+            "description": "Return the version of the OCCT library the service is linked to, the version the catalogue was extracted from and whether they are the same, then the counts of the catalogue: headers, declarations, public signatures by kind and by module, and bindings generated, compiled, tested and exposed. Every number is a count and has no unit. Takes no argument."
+        }
+    },
+    "phrases": {
+        "argumentsNotObject": "The arguments of {tool} must be a JSON object.",
+        "noArgument": "The tool {tool} takes no argument. Remove \"{name}\"."
+    }
+}

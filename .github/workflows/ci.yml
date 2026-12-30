@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Scripts and wording: the grammars of every locale have the same keys, and the three ways
+  # of counting the signatures of the catalogue agree.
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax of the scripts
+        run: |
+          for file in generator/*.mjs generator/lib/*.mjs node/scripts/*.mjs node/tests/*.mjs; do
+            node --check "$file"
+          done
+      - name: Grammars
+        run: node node/scripts/generate-grammars.mjs "$RUNNER_TEMP/generated_words.hpp"
+      - name: Summary of the catalogue
+        run: node generator/emit-summary.mjs manifests/occt-8.0.2/manifest.json "$RUNNER_TEMP/generated_catalog.hpp"
+
+  # Native build against the pinned OCCT distribution, and the reference test of the project.
+  # The MCP service itself is not built here: it needs the CyanMycelium checkout, which is not public.
+  native:
+    runs-on: windows-2022
+    env:
+      OCCT_ARCHIVE: occt-combined-release-no-pch.zip
+      OCCT_URL: https://github.com/Open-Cascade-SAS/OCCT/releases/download/V8_0_2/occt-combined-release-no-pch.zip
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore OCCT 8.0.2
+        id: occt
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\mcp-opencascade
+          key: occt-8.0.2-vc14-64-${{ hashFiles('node/scripts/install-opencascade.ps1') }}
+      - name: Download and install OCCT 8.0.2
+        if: steps.occt.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $downloads = Join-Path $env:USERPROFILE 'Downloads'
+          New-Item -ItemType Directory -Force $downloads | Out-Null
+          curl.exe --fail --location --silent --show-error --output (Join-Path $downloads $env:OCCT_ARCHIVE) $env:OCCT_URL
+          # The script checks the SHA-256 of the archive before it extracts anything.
+          powershell.exe -NoProfile -NonInteractive -File node/scripts/install-opencascade.ps1
+          Remove-Item (Join-Path $downloads $env:OCCT_ARCHIVE)
+      - name: Configure
+        run: cmake -S c -B c/build -G "Visual Studio 17 2022" -A x64 -DMCP_OPENCASCADE_SERVICE=OFF -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build c/build --config Release
+      - name: Test
+        run: ctest --test-dir c/build -C Release --output-on-failure

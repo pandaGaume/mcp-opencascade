@@ -1,0 +1,16 @@
+{
+    "server": {
+        "description": "Noyau géométrique Open CASCADE Technology",
+        "instructions": "Ce service publie Open CASCADE Technology (OCCT). Cette version a un seul outil de diagnostic, occt.catalog.info, et aucune opération géométrique pour l'instant. Appelez-le pour lire la version de la bibliothèque liée et les comptes du catalogue. Lisez le JSON dans content[0].text ou dans structuredContent."
+    },
+    "tools": {
+        "occt.catalog.info": {
+            "title": "Décrire le service et son catalogue",
+            "description": "Renvoie la version de la bibliothèque OCCT liée au service, la version dont le catalogue a été extrait et si elles sont identiques, puis les comptes du catalogue : en-têtes, déclarations, signatures publiques par genre et par module, et bindings générés, compilés, testés et exposés. Chaque nombre est un compte et n'a pas d'unité. Ne prend aucun argument."
+        }
+    },
+    "phrases": {
+        "argumentsNotObject": "Les arguments de {tool} doivent être un objet JSON.",
+        "noArgument": "L'outil {tool} ne prend aucun argument. Retirez « {name} »."
+    }
+}

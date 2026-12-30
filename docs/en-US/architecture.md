@@ -81,13 +81,18 @@ Limits of these numbers:
 ```
 generator/          inventory (done), rules, emission of trampolines (to write)
 manifests/occt-<v>/ catalogue: manifest.json, packages/<Package>.json, instantiations.json, unparsed.json, coverage.md
-c/c99, c/cpp        transport to the broker (libmcpb) and native MCP server (CyanMycelium), as in mcp-octave
+c/c99, c/cpp        transport to the broker (libmcpb) and native MCP server (CyanMycelium), as in mcp-octave:
+                    provider.cpp (the two transports), occt_tools (table of tools, behaviour `occt`),
+                    catalog_info (the diagnostic tool), words (wording of the locale)
+c/tests             reference test with OCCT alone, MCP calls in memory per locale, the executable over stdio
+node/tests          live test of the service behind a broker
 c/cpp/codecs        values to and from JSON, shapes to and from BREP (to write)
 c/cpp/dispatcher    table operationId -> trampoline, shared by RAW and STATEFUL (to write)
 c/cpp/raw           arena of one request, batch with local references (to write)
 c/cpp/store         workspaces, typed references, revisions, quotas (to write)
 c/cpp/cad           tools with names and typed parameters, built on the dispatcher (to write)
-grammars/, skills/  wording per locale, as in mcp-octave (to write with the first tool)
+grammars/           wording per locale, as in mcp-octave: tools and error sentences, same keys in every locale
+skills/             as in mcp-octave (to write with the first geometry tool)
 ```
 
 Order of a call: transport, validation of the JSON against the descriptor, decoding by the codecs into an arena, the trampoline
@@ -126,14 +131,15 @@ document that is not confirmed.
    revision per object, explicit release, quotas. After a restart the references are invalid and the answer says so.
 9. **Two transports from one executable.** Origin: brief. Provider of the broker through `libmcpb`, and stdio through the
    CyanMycelium transport. The brief speaks of MQTT topics: the broker has none; a provider connects outbound over WebSocket
-   to `/provider/<slot>` (README of `mcp-broker`). Open: the frame of the model is 128 KiB, and a BREP can be larger.
+   to `/provider/<slot>` (README of `mcp-broker`). Both transports answer the diagnostic call (section 9).
+   Open: the frame of the model is 128 KiB, and a BREP can be larger.
 10. **Units stated on every result.** Origin: project rule of 16 December 2026, and brief, section 6.2 (millimetre and radian
     proposed). A result is `{value, quantity, unit}` with the names of `@spacexr/quantia`. Open: quantia has no cubic
     millimetre and no geometric moment of inertia.
 11. **Wording in grammar files per locale**, error sentences included. Origin: project rule of 21 September 2026 and the model.
 12. **Reference test.** Origin: brief, section 9.1: a cylinder of radius 10 mm and height 25 mm minus a coaxial cylinder of
     radius 3 mm; expected volume 2275 pi mm3; relative tolerance 1e-6; run natively, in RAW, in a RAW batch, in STATEFUL and
-    in a STATEFUL batch.
+    in a STATEFUL batch. The native run is done (section 9); the four others need the tools of P1 and P2.
 13. **Licence of OCCT.** LGPL 2.1 with an exception; both texts are in the installed folder. The service links the official
     DLLs dynamically. Not reviewed by a lawyer.
 14. **Limits of what a caller can do.** Origin: brief, principles and section 6.3. No compilation of code sent by a caller, no
@@ -157,7 +163,10 @@ document that is not confirmed.
 | --- | --- | --- |
 | P0 | Pinned version, install script, toolchain | done |
 | P0 | Decisions on generation, codecs, state, transport, security | this document, as proposals |
-| P0 | Native build of the service, continuous integration, diagnostic MCP call | not done: only the two CMake files copied from the model exist |
+| P0 | Native build of the service | done with Visual Studio 2022, Release, x64 (section 9) |
+| P0 | Diagnostic MCP call | done: `occt.catalog.info`, over stdio and behind a broker (section 9) |
+| P0 | Continuous integration | written, `.github/workflows/ci.yml`; not run yet. It builds the reference test, not the service: the CyanMycelium checkout is not public |
+| P0 | Reference test, native run | done: relative error below 1e-12 for a tolerance of 1e-6 |
 | P1 | AST extractor, complete manifest, classification | inventory done; the statuses `raw`, `stateful_only`, `unsupported` are not assigned |
 | P1 | Generated dispatcher, codecs, catalogue and invoke tools | not started |
 | P2 | Object store, workspaces, batch | not started |
@@ -172,3 +181,40 @@ node --max-old-space-size=16384 generator/inventory.mjs
 
 The first command expects `occt-combined-release-no-pch.zip` in the Downloads folder. The second writes
 `manifests/occt-8.0.2/` and needs the LLVM component of Visual Studio 2022.
+
+## 9. Build and tests of P0
+
+Measured on 30 December 2026, Windows 11 x64, Visual Studio 2022 (compiler 19.38.33145), CMake 4.2.1, OCCT 8.0.2.
+
+```
+cmake -S c -B c/build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
+cmake --build c/build --config Release
+ctest --test-dir c/build -C Release --output-on-failure
+node node/tests/broker.mjs c/build/bin/Release/mcp-opencascade.exe <mcp-broker>/node/packages/broker/dist/bin.js
+```
+
+The build needs the checkouts of `mcp-broker` (`MCP_BROKER_ROOT`) and of CyanMycelium (`CYANMYCELIUM_ROOT`) and Node. With
+`-DMCP_OPENCASCADE_SERVICE=OFF` it needs OCCT alone and builds the reference test only. The executables and the DLLs they
+load are written to `c/build/bin/Release`: the OCCT libraries the target links, `tbb12.dll` and `jemalloc.dll`.
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `mcp_opencascade.reference.native` | The reference test of decision 12 with OCCT called directly: `BRepPrimAPI_MakeCylinder` twice, `BRepAlgoAPI_Cut`, `BRepCheck_Analyzer`, `BRepGProp::VolumeProperties` | volume 7147.123286917 mm3, expected 7147.123286917 mm3; passed |
+| `mcp_opencascade.mcp.default`, `en-US`, `fr`, `fr-FR` | In memory, no socket: `initialize`, `ping`, `tools/list` with title and output schema in the language of the locale, `occt.catalog.info` with the linked version and the counts, refusal of an unknown argument in the language of the locale, error on an unknown tool | passed (4) |
+| `mcp_opencascade.stdio` | The executable started with `--stdio` and fed four frames on its standard input | passed |
+| `node/tests/broker.mjs` | A broker 1.18.0 started on a loopback port, the executable connected as the provider `mcp-opencascade`, then `tools/list` and `tools/call` through the Streamable HTTP endpoint of the broker | passed |
+
+What `occt.catalog.info` returns: the name and the version of the service; the OCCT version asked to `TKernel.dll` at run
+time, the version of the headers the service was compiled with, the version the catalogue was extracted from, and whether the
+first and the last are the same; the compiler; the counts of the catalogue, which `generator/emit-summary.mjs` reads from
+`manifest.json` at build time and refuses to emit when the signatures by kind, by place of the code and by module do not sum to
+the same total. Every number is a count.
+
+Limits of P0:
+
+- One tool, and it calls no geometry. No signature of the catalogue is bound: the four counts of bindings are 0.
+- OCCT is compiled with `/EHa` and the service with the default `/EHsc`. Nothing in P0 depends on it; the handling of the
+  OCCT signals has to be decided with the first trampolines.
+- The OCCT messages are sent to the standard error, because the standard output carries the MCP frames of the stdio transport.
+- The service has no skill, no resource and no quota. The broker test uses no authorization.
+- The continuous integration was not run: nothing was pushed after it was written.
